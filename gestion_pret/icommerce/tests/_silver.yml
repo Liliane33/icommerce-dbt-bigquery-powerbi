@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_client
+    description: "Dimension client : un client par ligne, avec son type."
+    columns:
+      - name: ID_DIM_CLIENT
+        data_tests:
+          - unique
+          - not_null
+      - name: ID_CLIENT
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_produit
+    description: "Dimension produit : un produit par ligne, avec sa sous-catégorie et sa catégorie."
+    columns:
+      - name: ID_DIM_PRODUIT
+        data_tests:
+          - unique
+          - not_null
+      - name: CD_PRODUIT
+        data_tests:
+          - unique
+          - not_null
+      - name: LB_CATEGORIE
+        data_tests:
+          - not_null
+
+  - name: dim_temps
+    description: "Calendrier : une ligne par jour."
+    columns:
+      - name: ID_DIM_TEMPS
+        data_tests:
+          - unique
+          - not_null
+      - name: DT_JOUR
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_vente
+    description: "Table de faits : une ligne par produit vendu."
+    columns:
+      - name: ID_VENTE
+        data_tests:
+          - not_null
+      - name: ID_CLIENT
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: ID_CLIENT
+      - name: CD_PRODUIT
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_produit')
+                field: CD_PRODUIT

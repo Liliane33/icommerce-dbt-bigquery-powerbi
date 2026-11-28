@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: project-8d1befa8-787f-498f-a88 
+    schema: bronze
+    tables:
+      - name: TB_TYPE_CLIENT
+      - name: TB_CLIENT
+      - name: TB_CATEGORIE
+      - name: TB_SOUS_CATEGORIE
+      - name: TB_PRODUIT
+      - name: TB_VENTE
+      - name: TB_DETAIL_VENTE

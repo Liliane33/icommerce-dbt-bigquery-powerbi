@@ -1,0 +1,8 @@
+SELECT
+ROW_NUMBER() OVER(ORDER BY d.ID_VENTE) AS ID_DIM_VENTE,
+d.*, 
+v.DT_VENTE,
+v.ID_CLIENT
+FROM {{source('bronze', 'TB_DETAIL_VENTE')}} d
+LEFT JOIN {{source('bronze', 'TB_VENTE')}} v
+USING(ID_VENTE)

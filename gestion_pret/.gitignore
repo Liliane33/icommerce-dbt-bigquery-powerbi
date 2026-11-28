@@ -1,0 +1,9 @@
+# Environnement Python
+.venv/
+
+# Journaux et fichiers locaux
+logs/
+.user.yml
+
+# Données brutes
+*.csv
